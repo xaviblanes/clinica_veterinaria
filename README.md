@@ -1,8 +1,10 @@
 # Clínica veterinària (Flask + MongoDB)
 
 ## Posada en marxa
+Hauras de descomprimir el vetclinica.zip i despés:
+
 ```bash
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env            # ajusta MONGO_URI si cal
@@ -16,3 +18,16 @@ Necessites MongoDB en marxa (local o Atlas). Amb Docker:
 ## Col·leccions
 - `pets`: name, species, breed, birth_date, owner_name, owner_phone, owner_email, created_at
 - `appointments`: pet_id, slot (datetime), reason, created_at — índex únic sobre `slot`
+
+## Explorar MongoDB
+```
+docker run -d \
+  --name mongo-express \
+  --link mongo:mongo \
+  -p 8081:8081 \
+  -e ME_CONFIG_MONGODB_SERVER="mongo" \
+  -e ME_CONFIG_BASICAUTH_USERNAME="admin" \
+  -e ME_CONFIG_BASICAUTH_PASSWORD="pass" \
+  mongo-express
+```
+Pots vore els canvis en el port 8081 USERNAME="admin" i PASSWORD="pass"
