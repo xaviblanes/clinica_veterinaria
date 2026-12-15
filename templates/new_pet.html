@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Inscriure mascota{% endblock %}
+{% block content %}
+<h1>Inscriure una mascota</h1>
+<p class="lead">Després de guardar les dades podràs triar dia i hora per a la cita.</p>
+
+<form class="panel" method="post">
+  <fieldset>
+    <legend>Mascota</legend>
+    <div class="row">
+      <div class="field">
+        <label for="name">Nom</label>
+        <input id="name" name="name" required value="{{ form.get('name', '') }}">
+      </div>
+      <div class="field">
+        <label for="species">Espècie</label>
+        <select id="species" name="species" required>
+          <option value="">Tria…</option>
+          {% for s in species %}
+          <option value="{{ s }}" {{ 'selected' if form.get('species') == s }}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="breed">Raça</label>
+        <input id="breed" name="breed" value="{{ form.get('breed', '') }}">
+      </div>
+      <div class="field">
+        <label for="birth_date">Data de naixement</label>
+        <input id="birth_date" name="birth_date" type="date" value="{{ form.get('birth_date', '') }}">
+        <div class="hint">Si no la saps, posa una data aproximada.</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="group">
+    <legend>Propietari</legend>
+    <div class="row">
+      <div class="field">
+        <label for="owner_name">Nom i cognoms</label>
+        <input id="owner_name" name="owner_name" required value="{{ form.get('owner_name', '') }}">
+      </div>
+      <div class="field">
+        <label for="owner_phone">Telèfon</label>
+        <input id="owner_phone" name="owner_phone" type="tel" required value="{{ form.get('owner_phone', '') }}">
+      </div>
+    </div>
+    <div class="field">
+      <label for="owner_email">Correu electrònic (opcional)</label>
+      <input id="owner_email" name="owner_email" type="email" value="{{ form.get('owner_email', '') }}">
+    </div>
+  </fieldset>
+
+  <button class="btn" type="submit">Guardar i triar cita</button>
+</form>
+{% endblock %}

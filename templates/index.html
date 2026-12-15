@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Properes cites</h1>
+<p class="lead">Consulta les cites reservades o inscriu una mascota nova per demanar-ne una.</p>
+
+<div class="panel">
+  {% if appointments %}
+  <ul class="appt-list">
+    {% for a in appointments %}
+    <li>
+      <div>
+        <div class="appt-when">{{ a.slot|data_llarga }}, {{ a.slot.strftime('%H:%M') }}</div>
+        <div class="appt-meta">
+          {{ a.pet.name if a.pet else 'Mascota eliminada' }}
+          {% if a.pet %}({{ a.pet.species }}){% endif %}
+          · {{ a.reason }}
+          {% if a.pet %}· {{ a.pet.owner_name }}, {{ a.pet.owner_phone }}{% endif %}
+        </div>
+      </div>
+      <form method="post" action="{{ url_for('cancel', appointment_id=a._id) }}"
+            onsubmit="return confirm('Vols cancel·lar aquesta cita?');">
+        <button class="btn danger" type="submit">Cancel·lar</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No hi ha cites programades.</p>
+  {% endif %}
+</div>
+
+<h2>Reservar cita per a una mascota inscrita</h2>
+{% if pets %}
+<div class="pet-chips">
+  {% for p in pets %}
+    <a href="{{ url_for('book', pet_id=p._id) }}">{{ p.name }} · {{ p.species }}</a>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">Encara no hi ha cap mascota inscrita.</p>
+{% endif %}
+
+<p style="margin-top:28px"><a class="btn" href="{{ url_for('new_pet') }}">Inscriure una mascota nova</a></p>
+{% endblock %}

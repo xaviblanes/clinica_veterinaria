@@ -1,0 +1,91 @@
+:root {
+  --bg: #eef3f4;
+  --surface: #ffffff;
+  --ink: #14262b;
+  --muted: #5a6e73;
+  --line: #d3dee0;
+  --brand: #0f6b6b;
+  --brand-dark: #0a4d4d;
+  --accent: #e8a33d;
+  --ok-bg: #dff1e8;
+  --err-bg: #f9e1dc;
+  --err: #a23a28;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+a { color: var(--brand); }
+header.top { background: var(--brand-dark); color: #fff; }
+header.top .inner {
+  max-width: 880px; margin: 0 auto; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+header.top a.logo { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; }
+header.top nav a { color: #cfe6e6; text-decoration: none; margin-left: 18px; font-weight: 600; }
+header.top nav a:hover, header.top nav a:focus-visible { color: #fff; text-decoration: underline; }
+main { max-width: 880px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -.02em; }
+h2 { font-size: 1.2rem; margin: 32px 0 12px; }
+.lead { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.flash { padding: 12px 16px; border-radius: 8px; margin-bottom: 14px; font-weight: 600; }
+.flash.ok { background: var(--ok-bg); color: #14543a; }
+.flash.error { background: var(--err-bg); color: var(--err); }
+
+form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+form .field { margin-bottom: 16px; }
+label, legend { display: block; font-weight: 700; margin-bottom: 4px; font-size: .95rem; }
+input, select {
+  width: 100%; padding: 10px 12px; font: inherit; color: inherit;
+  border: 1px solid #aebfc2; border-radius: 6px; background: #fff;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, .slot input:focus-visible + span {
+  outline: 3px solid var(--accent); outline-offset: 1px;
+}
+.hint { color: var(--muted); font-size: .85rem; margin-top: 3px; }
+fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+fieldset.group { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
+fieldset.group > legend { font-size: 1.05rem; padding: 0; margin-bottom: 12px; }
+
+.btn {
+  display: inline-block; background: var(--brand); color: #fff; border: 0; cursor: pointer;
+  padding: 11px 20px; border-radius: 6px; font: inherit; font-weight: 700; text-decoration: none;
+}
+.btn:hover { background: var(--brand-dark); }
+.btn.ghost { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+.btn.ghost:hover { background: #e3f0f0; }
+.btn.danger { background: transparent; color: var(--err); border: 1px solid #d9a99f; padding: 6px 12px; font-size: .9rem; }
+.btn.danger:hover { background: var(--err-bg); }
+
+.appt-list { list-style: none; margin: 0; padding: 0; }
+.appt-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.appt-list li:last-child { border-bottom: 0; }
+.appt-when { font-weight: 800; }
+.appt-meta { color: var(--muted); font-size: .92rem; }
+.pet-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pet-chips a {
+  background: var(--surface); border: 1px solid var(--line); padding: 8px 14px;
+  border-radius: 999px; text-decoration: none; font-weight: 600; color: var(--ink);
+}
+.pet-chips a:hover { border-color: var(--brand); color: var(--brand); }
+.empty { color: var(--muted); padding: 8px 0; }
+
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 12px 0 20px; }
+.slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.slot span {
+  display: block; text-align: center; padding: 10px 0; border: 1px solid #aebfc2;
+  border-radius: 6px; cursor: pointer; font-weight: 700; background: #fff;
+}
+.slot span:hover { border-color: var(--brand); }
+.slot input:checked + span { background: var(--brand); color: #fff; border-color: var(--brand); }
+.day-picker { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.day-picker .field { margin: 0; }
+.day-picker input { width: auto; }
+
+@media (max-width: 560px) { form .row { grid-template-columns: 1fr; } }

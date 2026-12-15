@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Reservar cita{% endblock %}
+{% block content %}
+<h1>Cita per a {{ pet.name }}</h1>
+<p class="lead">Pots reservar fins a 30 dies vista (del {{ min_day.strftime('%d/%m') }} al {{ max_day.strftime('%d/%m') }}).
+  Obrim de dilluns a divendres, de 9:00 a 13:00 i de 16:00 a 19:00.</p>
+
+<div class="panel">
+  <form method="get" class="day-picker">
+    <div class="field">
+      <label for="day">Dia</label>
+      <input id="day" type="date" name="day" value="{{ day.isoformat() }}"
+             min="{{ min_day.isoformat() }}" max="{{ max_day.isoformat() }}">
+    </div>
+    <button class="btn ghost" type="submit">Veure hores</button>
+  </form>
+
+  <form method="post">
+    <h2 style="margin-top:24px">{{ day|data_llarga }}</h2>
+    {% if slots %}
+      <div class="slots" role="radiogroup" aria-label="Hores disponibles">
+        {% for s in slots %}
+        <label class="slot">
+          <input type="radio" name="slot" value="{{ s.strftime('%Y-%m-%dT%H:%M') }}" required>
+          <span>{{ s.strftime('%H:%M') }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      <div class="field" style="max-width:280px">
+        <label for="reason">Motiu</label>
+        <select id="reason" name="reason">
+          {% for r in reasons %}<option>{{ r }}</option>{% endfor %}
+        </select>
+      </div>
+      <button class="btn" type="submit">Confirmar cita</button>
+    {% else %}
+      <p class="empty">No queden hores lliures aquest dia. Prova amb un altre dia laborable.</p>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}
