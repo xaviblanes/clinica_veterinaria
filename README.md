@@ -1,7 +1,7 @@
 # Clínica veterinària (Flask + MongoDB)
 
 ## Posada en marxa
-Hauras de descomprimir el vetclinica.zip i despés:
+Introduix aquest codi en la terminal:
 
 ```bash
 python3 -m venv venv
