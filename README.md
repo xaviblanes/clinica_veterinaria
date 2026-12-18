@@ -1,6 +1,13 @@
 # Clínica veterinària (Flask + MongoDB)
 
 ## Posada en marxa
+
+Baixa el repositori:
+```
+git clone https://github.com/xaviblanes/clinica_veterinaria.git
+cd clinica_veterinaria
+```
+
 Introduix aquest codi en la terminal:
 
 ```bash
